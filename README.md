@@ -26,6 +26,7 @@ recursos.md  Videos, cursos y lecturas
 | 1 | Dentro de la caja negra | [notas](notas/01-dentro-de-la-caja-negra.md) | [red con softplus](codigo/01_red_softplus.py) |
 | 2 | Regla de la cadena y residuales | [notas](notas/02-regla-de-la-cadena.md) | [regla de la cadena](codigo/02_regla_de_la_cadena.py) |
 | 3 | Descenso de gradiente | [notas](notas/03-descenso-de-gradiente.md) | [descenso de gradiente](codigo/03_descenso_de_gradiente.py) |
+| 4 | Retropropagación: ideas principales | [notas](notas/04-retropropagacion-ideas-principales.md) | [qué hay adentro](codigo/04_que_hay_adentro.py) |
 
 ## Ruta planeada
 
