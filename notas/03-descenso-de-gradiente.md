@@ -27,6 +27,8 @@ Con **varias perillas** (ej: ordenada al origen y pendiente de una recta) se cal
 
 ## El ciclo
 
+![Ciclo de entrenamiento](../diagramas/ciclo-entrenamiento.svg)
+
 1. Perillas en cualquier valor.
 2. Calcular la pendiente del error para cada perilla.
 3. Step size = pendiente × learning rate.

@@ -6,11 +6,16 @@ Mi registro de aprendizaje de redes neuronales. El objetivo es llegar a un nivel
 
 Acá voy subiendo notas de cada capítulo/video que veo, explicaciones con mis palabras y código para experimentar.
 
+## El ciclo de entrenamiento
+
+![Cómo aprende una red neuronal: el ciclo de entrenamiento](diagramas/ciclo-entrenamiento.svg)
+
 ## Estructura
 
 ```
 notas/     Apuntes por capítulo, en lenguaje simple
 codigo/    Experimentos en Python para ver las ideas funcionando
+diagramas/  Diagramas (hechos con Archify; la fuente JSON está en diagramas/fuentes)
 recursos.md  Videos, cursos y lecturas
 ```
 

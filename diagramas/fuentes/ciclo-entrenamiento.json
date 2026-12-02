@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Cómo aprende una red neuronal: el ciclo de entrenamiento",
+    "locale": "es",
+    "quality_profile": "showcase",
+    "output": "ciclo/ciclo-entrenamiento.html",
+    "legend": {
+      "entries": {
+        "external": { "label": "Datos" },
+        "backend": { "label": "Paso del ciclo" },
+        "security": { "label": "Decisión" },
+        "database": { "label": "Resultado final" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "red", "label": "La red predice" },
+    { "id": "error", "label": "Medir el error" },
+    { "id": "ajuste", "label": "Ajustar las perillas" },
+    { "id": "control", "label": "¿Seguir o parar?", "variant": "exception" }
+  ],
+  "mainPath": ["datos", "predecir", "medir", "pendiente", "paso", "chequeo", "fin"],
+  "nodes": [
+    { "id": "datos", "lane": "red", "col": 0, "type": "external", "label": "Datos", "sublabel": "ejemplos con respuesta", "icon": "start" },
+    { "id": "predecir", "lane": "red", "col": 1, "type": "backend", "label": "1 · Predecir", "sublabel": "pasar datos por la red" },
+    { "id": "medir", "lane": "error", "col": 2, "type": "backend", "label": "2 · Medir el error", "sublabel": "residuales al cuadrado" },
+    { "id": "pendiente", "lane": "ajuste", "col": 3, "type": "backend", "label": "3 · Pendiente", "sublabel": "derivada + regla de la cadena" },
+    { "id": "paso", "lane": "ajuste", "col": 4, "type": "backend", "label": "4 · Tamaño del paso", "sublabel": "pendiente × learning rate" },
+    { "id": "girar", "lane": "ajuste", "col": 5, "type": "backend", "label": "5 · Girar perillas", "sublabel": "perilla − paso" },
+    { "id": "chequeo", "lane": "control", "col": 4, "type": "security", "label": "¿Paso casi 0?", "sublabel": "menor a 0.001", "icon": "decision" },
+    { "id": "fin", "lane": "control", "col": 5, "type": "database", "label": "Perillas fijas", "sublabel": "fondo del valle", "icon": "success" }
+  ],
+  "edges": [
+    { "id": "e-datos", "from": "datos", "to": "predecir" },
+    { "id": "e-predecir", "from": "predecir", "to": "medir", "label": "predicción" },
+    { "id": "e-medir", "from": "medir", "to": "pendiente", "label": "error" },
+    { "id": "e-pendiente", "from": "pendiente", "to": "paso" },
+    { "id": "e-paso", "from": "paso", "to": "chequeo" },
+    { "id": "e-no", "from": "chequeo", "to": "girar", "label": "no", "role": "branch" },
+    { "id": "e-si", "from": "chequeo", "to": "fin", "label": "sí", "variant": "emphasis" },
+    { "id": "e-repetir", "from": "girar", "to": "predecir", "label": "repetir", "role": "return", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Conceptos clave",
+      "items": [
+        "Learning rate: el largo del paso; muy largo te pasás del valle",
+        "Gradiente: la pendiente de cada perilla, todas juntas",
+        "Regla de la cadena: efectos encadenados se multiplican"
+      ]
+    }
+  ]
+}
