@@ -65,3 +65,19 @@ entrada → capa oculta → salida → ERROR
 > El script [`04_que_hay_adentro.py`](../codigo/04_que_hay_adentro.py) muestra que la red entera del cap. 1 son 7 números.
 
 **Bonus del script:** con dosis 0.25 la red predice ~1.87, más que "funciona del todo". Se entrenó con solo 3 puntos, y entre ellos el garabato puede hacer cualquier cosa. Que un modelo se comporte raro con datos que no vio (*generalización*) es otro tema central de AI Safety.
+
+---
+
+## Pregunta: ¿cada tema usa sus propias neuronas?
+
+Idea inicial: "se entrenan 4 neuronas para ciertas preguntas, y cuando llega un input el modelo va solo a esas 4". **No funciona así** (en un modelo normal como ChatGPT).
+
+- **Todas las neuronas se entrenan con todo.** La retropropagación reparte la culpa entre *todas* las perillas en cada paso. Cada peso termina ajustado por ejemplos de todos los temas mezclados.
+- **Cada input atraviesa la red entera.** Como la dosis en el ejemplo: no elige por qué nodo ir, pasa por todos.
+- **Lo que cambia es qué se "enciende".** Con ReLU, una neurona que recibe algo negativo devuelve 0 y queda apagada. Según la pregunta se prende un **patrón distinto**, pero los patrones se superponen y las neuronas se comparten.
+
+**Analogía: un piano.** Todas las teclas existen siempre y cualquier canción puede usar cualquiera. Lo que distingue una canción es la **combinación** que tocás, y una misma tecla aparece en miles de canciones. Un concepto ("perro", "Python", "triste") no vive en una neurona, sino en una combinación de muchas, y una neurona participa en muchos conceptos.
+
+**Matiz: Mixture of Experts (MoE).** Algunos modelos dividen partes de la red en "expertos" y un *router* decide a cuáles mandar cada palabra, para ahorrar cómputo. Pero los expertos **no se dividen por tema** de forma limpia (la red aprende sola una división que no suele tener sentido para un humano), y muchas partes de la red se usan siempre.
+
+**Por qué importa para AI Safety:** si cada concepto tuviera su neurona, bastaría con buscar "la neurona de mentir". Como están mezclados y superpuestos, la **interpretabilidad** tiene que inventar técnicas para desenredar qué combinaciones representan qué cosa. Gran parte de la investigación actual trata de eso.
